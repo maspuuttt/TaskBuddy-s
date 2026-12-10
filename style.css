@@ -1,0 +1,164 @@
+:root{
+  --ink:#1c2b2a;--muted:#5f7371;--line:#d3dcd9;--bg:#eef2f0;--surface:#fff;
+  --teal:#0b7a75;--teal-2:#6bbfb6;--amber:#d98b1f;--red:#c8443a;--track:#e4ebe8;
+  --font:"Plus Jakarta Sans","Segoe UI",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ---------- header & navigasi ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#eaf3f1;padding:12px 28px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:17px;font-weight:700}
+.top h1 span{font-weight:400;color:#9fb9b5;margin-left:8px}
+.badge{background:var(--amber);color:#2b1c00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px}
+.nav{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.nav a{flex:none;text-decoration:none;font-size:12px;padding:4px 10px;border:1px solid #3c5654;border-radius:4px;color:#c9dcd9}
+.nav a:hover{background:#2c4442;color:#fff}
+
+/* ---------- tata letak ---------- */
+main{max-width:1280px;margin:0 auto;padding:24px 28px 48px}
+.note{background:#fff7e8;border:1px solid #ecd49f;border-radius:6px;padding:10px 14px;margin:0 0 20px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{display:block;font-size:22px;margin:2px 0}
+.kpi span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.s6{grid-column:span 6}.s12{grid-column:span 12}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;min-width:0}
+.panel h2{margin:0;font-size:16px}
+.panel h2 b{display:inline-block;background:var(--teal);color:#fff;font-size:11px;padding:1px 7px;border-radius:4px;margin-right:8px;vertical-align:2px}
+.panel>p{margin:4px 0 16px;color:var(--muted);font-size:13px}
+.foot{margin:14px 0 0;color:var(--muted);font-size:12px}
+
+/* ---------- bar horizontal ---------- */
+.row{display:grid;grid-template-columns:minmax(120px,36%) 1fr 92px;gap:12px;align-items:center;margin:9px 0;font-size:13px}
+.row small{display:block;color:var(--muted);font-size:11px}
+.row>b{text-align:right;font-size:12px;font-weight:600;white-space:nowrap}
+.track{height:9px;background:var(--track);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:var(--c,var(--teal));border-radius:5px}
+.grp{margin:16px 0 2px;font-size:12px;font-weight:700;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:3px}
+.grp:first-of-type{margin-top:0}
+.duo .track{margin:3px 0}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:0 0 12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+/* ---------- pill ---------- */
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;background:#dff1ee;color:#075a56}
+.pill.neg{background:#fbe3e0;color:#9b2c24}
+.pill.warn{background:#fdefd6;color:#8a5608}
+
+/* ---------- kolom (Q7) ---------- */
+.cols{display:flex;gap:14px;align-items:flex-end}
+.month{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.pair{display:flex;gap:4px;align-items:flex-end;height:170px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.pair i{flex:1;height:var(--h);background:var(--c);border-radius:3px 3px 0 0}
+.stats{display:flex;gap:24px;margin-top:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.stats b{color:var(--ink)}
+
+/* ---------- segmen (Q10) ---------- */
+.stack{display:flex;height:30px;border-radius:5px;overflow:hidden;margin:4px 0 14px}
+.stack i{flex:var(--n);background:var(--c)}
+
+/* ---------- tabel ---------- */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #e8eeec;white-space:nowrap}
+td.n,th.n{text-align:right}
+tbody tr:hover{background:#f6faf9}
+.end{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+
+/* ---------- responsif ---------- */
+@media (max-width:900px){
+  .s6{grid-column:span 12}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  main{padding:16px}
+  .top{padding:12px 16px}
+}
+@media (max-width:520px){
+  .row{grid-template-columns:1fr 84px}
+  .row .track{grid-column:1/-1;order:3}
+  .kpis{grid-template-columns:1fr}
+}
+
+/* ===== v3: interaktif & lebih halus (tetap CSS murni, tanpa JS) ===== */
+:root{--glow:#d9ece8}
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+body{background:radial-gradient(1100px 480px at 8% -8%,var(--glow) 0,transparent 62%),var(--bg);transition:background .4s,color .4s}
+.top{background:rgba(28,43,42,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.tools{display:flex;gap:10px;align-items:center}
+.sw,.nav label{cursor:pointer;user-select:none;font-size:12px;border:1px solid #3c5654;border-radius:999px;color:#c9dcd9;transition:background .25s,color .25s,transform .2s,border-color .25s}
+.sw{padding:4px 12px}
+.nav label{flex:none;padding:5px 14px}
+.sw:hover,.nav label:hover{background:#2c4442;color:#fff;transform:translateY(-1px)}
+body:has(#f-all:checked) [for=f-all],body:has(#f-layanan:checked) [for=f-layanan],body:has(#f-marketing:checked) [for=f-marketing],body:has(#f-kinerja:checked) [for=f-kinerja],body:has(#f-transaksi:checked) [for=f-transaksi],body:has(#f-customer:checked) [for=f-customer],body:has(#dark:checked) [for=dark]{background:var(--teal-2);border-color:var(--teal-2);color:#06302d;font-weight:700}
+body:has(#f-all:focus-visible) [for=f-all],body:has(#f-layanan:focus-visible) [for=f-layanan],body:has(#f-marketing:focus-visible) [for=f-marketing],body:has(#f-kinerja:focus-visible) [for=f-kinerja],body:has(#f-transaksi:focus-visible) [for=f-transaksi],body:has(#f-customer:focus-visible) [for=f-customer],body:has(#dark:focus-visible) [for=dark],#q7:has(#s-t:focus-visible) [for=s-t],#q7:has(#s-q:focus-visible) [for=s-q]{outline:2px solid var(--teal-2);outline-offset:2px}
+
+/* filter kelompok */
+body:has(#f-layanan:checked) .panel:not([data-g~=layanan]),body:has(#f-marketing:checked) .panel:not([data-g~=marketing]),body:has(#f-kinerja:checked) .panel:not([data-g~=kinerja]),body:has(#f-transaksi:checked) .panel:not([data-g~=transaksi]),body:has(#f-customer:checked) .panel:not([data-g~=customer]){display:none}
+
+/* kartu lebih lembut */
+.panel,.kpi{position:relative;border:1px solid rgba(11,122,117,.10);border-radius:16px;box-shadow:0 8px 26px rgba(16,60,54,.07);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .4s}
+.panel:hover,.kpi:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(16,60,54,.12)}
+.panel:hover{z-index:3}
+.panel{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+.note{border-radius:12px}
+.pill{border-radius:999px;padding:2px 10px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+
+/* bar */
+.track{height:10px;overflow:visible}
+.track i{background:var(--c,linear-gradient(90deg,var(--teal-2),var(--teal)));animation:grow 1s cubic-bezier(.22,.8,.3,1) both;transition:filter .2s}
+@keyframes grow{from{width:0}}
+.row{padding:5px 8px;margin:3px -8px;border-radius:10px;transition:background .2s}
+.row:hover{background:rgba(11,122,117,.07)}
+.row:hover .track i{filter:saturate(1.35) brightness(1.06)}
+tbody tr{transition:background .2s}
+
+/* kolom Q7 + toggle seri */
+.pair i{border-radius:6px 6px 0 0;animation:rise 1s cubic-bezier(.22,.8,.3,1) both;transition:height .5s cubic-bezier(.2,.7,.2,1),opacity .3s,filter .2s}
+@keyframes rise{from{height:0}}
+.pair i:hover,.stack i:hover{filter:brightness(1.15)}
+.legend label{cursor:pointer;user-select:none;transition:opacity .2s}
+#q7:has(#s-t:not(:checked)) .pair i.t,#q7:has(#s-q:not(:checked)) .pair i.q{height:0;opacity:0}
+#q7:has(#s-t:not(:checked)) [for=s-t],#q7:has(#s-q:not(:checked)) [for=s-q]{opacity:.4;text-decoration:line-through}
+
+/* segmen Q10 */
+.stack{overflow:visible}
+.stack i{transition:filter .2s}
+.stack i:first-child{border-radius:6px 0 0 6px}.stack i:last-child{border-radius:0 6px 6px 0}
+
+/* tooltip */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);background:var(--ink);color:var(--surface);font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+[data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+
+/* accordion Q1 */
+details{margin:0 0 6px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--teal);border-bottom:1px solid var(--line);padding:8px 2px 4px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .25s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary:hover{color:var(--ink)}
+details[open]>:not(summary){animation:pop .35s both}
+
+/* mode gelap */
+body:has(#dark:checked){--ink:#e6f1ef;--muted:#9bb2ae;--line:#2b4542;--bg:#0e1918;--surface:#15262a;--track:#24403d;--glow:#17332f}
+body:has(#dark:checked) .panel,body:has(#dark:checked) .kpi{border-color:rgba(255,255,255,.07);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+body:has(#dark:checked) .note{background:#2a2412;border-color:#5c4a1c}
+body:has(#dark:checked) td{border-color:#243d3a}
+body:has(#dark:checked) tbody tr:hover{background:#1c3236}
+body:has(#dark:checked) .pill{background:#164642;color:#a9eadf}
+body:has(#dark:checked) .pill.neg{background:#4a2220;color:#ffb4ab}
+body:has(#dark:checked) .pill.warn{background:#46341a;color:#ffd493}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* tabel panjang: scroll di dalam panel */
+.tall{max-height:340px;overflow:auto}
+.tall thead th{position:sticky;top:0;background:var(--surface);z-index:1}
